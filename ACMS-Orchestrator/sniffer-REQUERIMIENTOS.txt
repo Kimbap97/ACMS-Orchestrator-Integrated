@@ -1,0 +1,4 @@
+[COMPONENTE: C++ Network Sniffer]
+LENGUAJE: C++ 17
+LIBRERÍAS CRÍTICAS: libcurl4-openssl-dev
+PROPÓSITO: Análisis de tráfico de bajo nivel y reporte de anomalías al backend.

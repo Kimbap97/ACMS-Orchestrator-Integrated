@@ -1,0 +1,32 @@
+services:
+   # Base de datos SQL segura para persistencia
+   db:
+      image: postgres:15
+      environment:
+          POSTGRES_DB: acms_vault
+          POSTGRES_USER: admin
+          POSTGRES_PASSWORRD: secure_password_2026
+      volumes:
+          - postgres_data: /var/lib/postgresql/data
+
+# Backend de Django para gestion y logica
+backend: 
+    build: ./backend
+    comand: python manage.py runserver 0.0.0.0:8000
+    volumes:
+        - ./backend:/app
+    depends_on:
+        - db
+    ports:
+        - "8000:8000"
+
+# Analizador de Red en C++ (Contenedor de alto rendimiento)
+cpp_sniffer:
+    build: ./sniffer
+    network_mode: "host" #Captura de trafico real
+    depends_on:
+        - backend 
+
+
+volumes:
+    postgres_data:
